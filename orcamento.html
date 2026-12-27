@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FAF7F4">
+  <title>Plano de Harmonização Orofacial · Dra. Israely Borges</title>
+  <link rel="icon" type="image/png" href="assets/img/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <style>
+    .quote-wrap { max-width: 760px; margin: 0 auto; padding: 28px 16px 56px; }
+    .quote-card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 28px 24px; box-shadow: var(--shadow); }
+    .quote-total-box { background: linear-gradient(150deg, rgba(196, 154, 148, 0.14), var(--bg)); border: 1px solid var(--line-strong); border-radius: 14px; padding: 18px; margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <div class="quote-wrap" id="quoteRoot">
+    <div class="quote-card" style="text-align:center;">
+      <img src="assets/img/logo.svg" alt="Dra. Israely Borges" style="width:240px;margin:0 auto 14px;">
+      <p style="color:var(--muted);">Carregando plano personalizado...</p>
+    </div>
+  </div>
+  <script>
+    (async function () {
+      const root = document.getElementById('quoteRoot');
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id') || '';
+      const token = params.get('t') || '';
+      const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+
+      function esc(s) {
+        return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function fmtDate(iso) {
+        if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '—';
+        const p = iso.split('-');
+        return p[2] + '/' + p[1] + '/' + p[0];
+      }
+
+      if (!id || !token) {
+        root.innerHTML = '<div class="quote-card"><h2>Orçamento inválido</h2><p>Solicite o link atualizado à clínica.</p></div>';
+        return;
+      }
+
+      try {
+        const res = await fetch('api.php?action=public_quote_get&id=' + encodeURIComponent(id) + '&t=' + encodeURIComponent(token));
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || 'Orçamento não encontrado.');
+
+        const q = data.quote;
+        const c = data.clinic;
+        const phoneDigits = String(c.clinicPhone || '').replace(/\D+/g, '');
+        const waPhone = phoneDigits.length >= 10 ? ('55' + (phoneDigits.startsWith('55') ? phoneDigits.slice(2) : phoneDigits)) : '';
+        const waMsg = 'Olá! Vi meu orçamento "' + q.title + '" (' + money.format(q.totalValue) + ') e gostaria de agendar!';
+        const waUrl = waPhone ? ('https://wa.me/' + waPhone + '?text=' + encodeURIComponent(waMsg)) : '';
+
+        root.innerHTML = `
+          <div class="quote-card">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:18px;">
+              <img src="assets/img/logo.svg" alt="${esc(c.brandName)}" style="width:230px;">
+              <div style="text-align:right;font-size:0.8rem;color:var(--muted);">
+                ${c.clinicCro ? '<div><strong>' + esc(c.clinicCro) + '</strong></div>' : ''}
+                ${c.clinicAddress ? '<div>' + esc(c.clinicAddress) + '</div>' : ''}
+                <div>Válido até <strong>${esc(fmtDate(q.validUntil))}</strong></div>
+              </div>
+            </div>
+
+            <div class="eyebrow">Plano Personalizado</div>
+            <h1 class="page-h1" style="font-size:2rem;margin-bottom:4px;">${esc(q.title)}</h1>
+            <p style="color:var(--muted);margin:0 0 18px;">Preparado especialmente para <strong>${esc(q.patientName)}</strong></p>
+
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Procedimento</th>
+                  <th>Região / Qtd</th>
+                  <th style="text-align:right;">Investimento</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${(q.items || []).map((it) => `
+                  <tr>
+                    <td><strong>${esc(it.procedureName)}</strong></td>
+                    <td style="color:var(--muted);">${esc([it.region, it.quantity].filter(Boolean).join(' · ') || '—')}</td>
+                    <td style="text-align:right;"><strong>${esc(money.format(it.price || 0))}</strong></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+
+            <div class="quote-total-box">
+              ${Number(q.discount) > 0 ? `
+                <div style="display:flex;justify-content:space-between;color:var(--muted);font-size:0.9rem;margin-bottom:6px;">
+                  <span>Subtotal</span><span>${esc(money.format(q.subtotal || 0))}</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;color:var(--ok);font-size:0.9rem;font-weight:700;margin-bottom:8px;">
+                  <span>Condição Especial / Desconto</span><span>- ${esc(money.format(q.discount || 0))}</span>
+                </div>
+              ` : ''}
+              <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:1.1rem;font-weight:700;">
+                <span>Investimento Total</span>
+                <span style="font-family:var(--display);font-size:2.1rem;color:var(--accent-dark);">${esc(money.format(q.totalValue || 0))}</span>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:0.86rem;color:var(--ink-2);">
+                ${Number(q.cashPrice) > 0 && Number(q.cashPrice) < Number(q.totalValue) ? `<span><strong>À vista / Pix:</strong> ${esc(money.format(q.cashPrice))}</span>` : ''}
+                ${q.installmentPlan ? `<span><strong>Parcelamento:</strong> ${esc(q.installmentPlan)}</span>` : ''}
+              </div>
+            </div>
+
+            ${q.notes ? `<p style="margin-top:16px;padding:12px 14px;background:var(--bg);border-radius:10px;font-size:0.88rem;color:var(--ink-2);"><strong>Observações clínicas:</strong> ${esc(q.notes)}</p>` : ''}
+
+            <div class="no-print" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:20px;">
+              <button type="button" class="btn-secondary" onclick="window.print()">Salvar / Imprimir PDF</button>
+              ${waUrl ? `<a class="btn-whatsapp" href="${esc(waUrl)}" target="_blank" rel="noopener">Aprovar e Agendar pelo WhatsApp</a>` : ''}
+            </div>
+          </div>
+        `;
+      } catch (err) {
+        root.innerHTML = '<div class="quote-card"><h2>Ops!</h2><p>' + esc(err.message) + '</p></div>';
+      }
+    })();
+  </script>
+</body>
+</html>

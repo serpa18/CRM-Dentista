@@ -1,0 +1,12 @@
+[
+  {
+    "id": "usr_demo_admin",
+    "name": "Dra. Demo",
+    "phone": "",
+    "username": "admin",
+    "role": "admin",
+    "active": true,
+    "password_hash": "sha256:demosalt00000001:4833dec08dc0fdeb34cb8369ab8f876e1de748230a79ecdefa4e45cd662db55d",
+    "createdAt": "2026-01-01T00:00:00-04:00"
+  }
+]

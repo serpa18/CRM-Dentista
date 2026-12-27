@@ -1,0 +1,13 @@
+# Dados sensíveis, credenciais e pacientes (LGPD)
+data/admins.json
+data/crm.json
+data/google_tokens.json
+uploads/photos/*
+!uploads/photos/.gitkeep
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

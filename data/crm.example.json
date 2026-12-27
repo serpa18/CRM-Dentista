@@ -1,0 +1,110 @@
+{
+  "settings": {
+    "brandName": "Dra. Israely Borges",
+    "brandSubtitle": "Harmonização Orofacial",
+    "clinicPhone": "",
+    "clinicAddress": "",
+    "clinicCro": "",
+    "reminderConfig": {
+      "postOpDays": 1,
+      "reviewAdvanceDays": 3,
+      "reactivationAdvanceDays": 15,
+      "appointmentReminderDays": 1
+    },
+    "procedures": [
+      {
+        "id": "proc_toxina",
+        "name": "Toxina Botulínica (3 Áreas)",
+        "price": 1400,
+        "materialCost": 380,
+        "reviewDays": 15,
+        "maintenanceDays": 120,
+        "durationMin": 45
+      },
+      {
+        "id": "proc_labial",
+        "name": "Preenchimento Labial (1ml)",
+        "price": 1500,
+        "materialCost": 420,
+        "reviewDays": 15,
+        "maintenanceDays": 300,
+        "durationMin": 60
+      },
+      {
+        "id": "proc_facial",
+        "name": "Preenchimento Facial (1ml)",
+        "price": 1500,
+        "materialCost": 420,
+        "reviewDays": 15,
+        "maintenanceDays": 365,
+        "durationMin": 60
+      },
+      {
+        "id": "proc_bioestimulador",
+        "name": "Bioestimulador de Colágeno",
+        "price": 2400,
+        "materialCost": 850,
+        "reviewDays": 30,
+        "maintenanceDays": 365,
+        "durationMin": 60
+      },
+      {
+        "id": "proc_rino",
+        "name": "Rinomodelação",
+        "price": 1800,
+        "materialCost": 420,
+        "reviewDays": 15,
+        "maintenanceDays": 365,
+        "durationMin": 60
+      },
+      {
+        "id": "proc_skinbooster",
+        "name": "Skinbooster",
+        "price": 950,
+        "materialCost": 280,
+        "reviewDays": 30,
+        "maintenanceDays": 180,
+        "durationMin": 45
+      },
+      {
+        "id": "proc_fios",
+        "name": "Fios de PDO",
+        "price": 2200,
+        "materialCost": 700,
+        "reviewDays": 15,
+        "maintenanceDays": 365,
+        "durationMin": 60
+      },
+      {
+        "id": "proc_avaliacao",
+        "name": "Avaliação Harmonização",
+        "price": 200,
+        "materialCost": 0,
+        "reviewDays": 0,
+        "maintenanceDays": 0,
+        "durationMin": 40
+      }
+    ],
+    "templates": {
+      "leadFollowup": "Olá {nome}! Tudo bem? Aqui é da clínica da {clinica}. Passando para saber se ficou alguma dúvida sobre sua avaliação de {procedimento}. Vamos agendar seu horário?",
+      "appointmentConfirm": "Olá {nome}! Tudo bem? Confirmando seu atendimento na clínica da {clinica} em {data} às {hora} ({procedimento}). Posso confirmar sua presença?",
+      "postOpCheck": "Oi {nome}, tudo bem? Passando para saber como está sua recuperação após o seu {procedimento}! Qualquer dúvida sobre o pós, pode me chamar por aqui.",
+      "reviewReminder": "Olá {nome}! Já está chegando a data do seu retorno de revisão do {procedimento} (previsto para {retorno}). Vamos deixar seu horário reservado?",
+      "reactivationReminder": "Olá {nome}, tudo bem? Faz um tempinho desde o seu último {procedimento} com a {clinica} e já está na janela ideal de manutenção (prevista para {retorno}). Quer que eu veja os horários disponíveis para você?",
+      "anamnesisInvite": "Olá {nome}! Para agilizar seu atendimento com a {clinica}, preparamos uma ficha rápida de pré-anamnese digital. É só preencher pelo celular antes da consulta: {link}",
+      "quoteSend": "Olá {nome}! Segue o seu plano personalizado de Harmonização Orofacial preparado pela {clinica}. Você pode visualizar todos os detalhes e opções de pagamento aqui: {link}",
+      "birthdayWish": "Parabéns, {nome}! A {clinica} deseja um novo ciclo incrível, cheio de saúde e autoestima! Que tal celebrar se cuidando com um mimo especial este mês?"
+    },
+    "googleCalendar": {
+      "clientId": "",
+      "clientSecret": "",
+      "calendarId": "primary"
+    }
+  },
+  "leads": [],
+  "patients": [],
+  "sessions": [],
+  "photos": [],
+  "quotes": [],
+  "appointments": []
+}
