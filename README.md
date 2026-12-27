@@ -10,6 +10,31 @@ Sistema web completo de **CRM, prontuário clínico, agenda integrada, gestão d
 
 ---
 
+## Capturas de Tela
+
+> *Todas as imagens abaixo utilizam dados fictícios de demonstração.*
+
+### Painel Hoje (Visão Geral)
+![Painel Hoje do CRM](docs/screenshots/02-painel-hoje.png)
+
+| Funil de Leads (Kanban) | Pacientes & Radar de Reativação |
+| :---: | :---: |
+| ![Funil de Leads](docs/screenshots/03-funil-kanban.png) | ![Pacientes e Reativação](docs/screenshots/04-pacientes.png) |
+
+| Agenda Semanal + Google Calendar | Controle de Estoque |
+| :---: | :---: |
+| ![Agenda da Clínica](docs/screenshots/05-agenda.png) | ![Controle de Estoque](docs/screenshots/06-estoque.png) |
+
+| Financeiro & Controle de Gastos | Tela de Login |
+| :---: | :---: |
+| ![Financeiro e Controle de Gastos](docs/screenshots/07-financeiro.png) | ![Tela de Login](docs/screenshots/01-login.png) |
+
+| Orçamento / Plano Personalizado (Público) | Pré-Anamnese Digital (Público) |
+| :---: | :---: |
+| ![Orçamento Público](docs/screenshots/08-orcamento-publico.png) | ![Pré-Anamnese Digital](docs/screenshots/09-anamnese-publica.png) |
+
+---
+
 ## Principais Funcionalidades
 
 - **Painel "Hoje" & Lembretes Inteligentes**
